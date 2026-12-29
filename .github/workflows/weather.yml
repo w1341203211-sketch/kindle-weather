@@ -1,0 +1,34 @@
+name: Update Shanghai Weather for Kindle
+
+on:
+  schedule:
+    # 北京时间 06:30 (UTC 22:30) 和 18:30 (UTC 10:30) 自动更新，赶在 Kindle 7:00 / 19:00 唤醒前就绪
+    - cron: '30 22 * * *'
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Noto CJK font and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+          python3 -m pip install --upgrade pillow
+
+      - name: Generate weather PNG
+        run: python3 generate.py docs/weather.png
+
+      - name: Commit updated image
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/weather.png
+          git diff --cached --quiet || git commit -m "Update Shanghai weather $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
