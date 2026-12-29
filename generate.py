@@ -60,8 +60,8 @@ def load_font(size, bold=False):
         idx = 8 if bold else 2
         try:
             return ImageFont.truetype(path, int(round(size)), index=idx)
-            except Exception:
-                pass
+        except Exception:
+            pass
     return ImageFont.truetype(path, int(round(size)))
 
 
