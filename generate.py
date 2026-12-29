@@ -226,7 +226,7 @@ def render_png(data, out_path, width=W, height=H):
     text(f"更新于 {data['updated']}  ·  数据: Open-Meteo", 400, 560, 16, False, "c", 0.45)
 
     # 逆时针旋转 90°：横屏左端落到 Kindle 下侧
-    out_img = img.rotate(90, expand=True)
+    out_img = img.rotate(270, expand=True)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     out_img.save(out_path, format="PNG", optimize=True)
     print(f"Generated {out_path} ({out_img.size[0]}x{out_img.size[1]}, mode={out_img.mode})")
